@@ -1,0 +1,1753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaliaBara Catering (HBC) | Authentic Kambing Golek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --spice-red: #C84B31;
+            --deep-red: #A0331D;
+            --warm-gold: #D4A373;
+            --sage: #8A9A5B;
+            --cream: #FAF6F1;
+            --charcoal: #2C2420;
+            --wood: #5C4033;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--spice-red);
+            color: white;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--warm-gold);
+            border-radius: 5px;
+        }
+
+        /* ===== NAVBAR - REPAIRED ===== */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        #navbar.scrolled {
+            background: rgba(44, 36, 32, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 12px 5%;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--spice-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-main {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--spice-red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--warm-gold);
+        }
+
+        .nav-cta {
+            background: var(--spice-red);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            border: 2px solid var(--spice-red);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .nav-cta:hover {
+            background: transparent;
+            color: var(--spice-red);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(44,36,32,0.85), rgba(44,36,32,0.7)), url('https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(200, 75, 49, 0.2);
+            border: 1px solid var(--spice-red);
+            color: var(--warm-gold);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: white;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content h1 span {
+            color: var(--warm-gold);
+            display: block;
+            font-style: italic;
+        }
+
+        .hero-content p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--spice-red);
+            color: white;
+            border: 2px solid var(--spice-red);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--spice-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 75, 49, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--charcoal);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-stat h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--warm-gold);
+            margin-bottom: 5px;
+        }
+
+        .hero-stat p {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .section-header h2 span {
+            color: var(--spice-red);
+            font-style: italic;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: var(--spice-red);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Menu Section */
+        #menu {
+            background: white;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #999;
+            cursor: pointer;
+            padding: 10px 20px;
+            position: relative;
+            transition: color 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            color: var(--spice-red);
+        }
+
+        .menu-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: var(--spice-red);
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--cream);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .menu-card-image {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--spice-red);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .menu-card-content {
+            padding: 30px;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 5px;
+        }
+
+        .menu-card .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--spice-red);
+        }
+
+        .menu-card .price span {
+            font-size: 0.9rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .menu-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .menu-features {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .menu-feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--sage);
+            font-weight: 600;
+        }
+
+        .menu-feature i {
+            font-size: 0.9rem;
+        }
+
+        .order-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .order-btn:hover {
+            background: var(--spice-red);
+        }
+
+        /* About Section */
+        #about {
+            background: var(--cream);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .about-img:first-child {
+            grid-row: span 2;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .experience-float {
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            background: var(--spice-red);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(200, 75, 49, 0.3);
+            text-align: center;
+            min-width: 180px;
+        }
+
+        .experience-float .years {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            display: block;
+        }
+
+        .experience-float .text {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            color: var(--charcoal);
+            line-height: 1.2;
+        }
+
+        .about-content h3 span {
+            color: var(--spice-red);
+            font-style: italic;
+        }
+
+        .about-content p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--spice-red);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+
+        .about-feature h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        .about-feature p {
+            font-size: 0.9rem;
+            margin: 0;
+            color: #777;
+            line-height: 1.5;
+        }
+
+        /* History Section */
+        #history {
+            background: var(--charcoal);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #history::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('bg kj.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+        }
+
+        #history .section-header h2 {
+            color: white;
+        }
+
+        #history .section-header p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--spice-red), var(--warm-gold));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50px;
+            position: relative;
+            margin-bottom: 60px;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            padding-left: 50px;
+            padding-right: 0;
+            margin-left: 50%;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            max-width: 420px;
+            transition: all 0.4s;
+        }
+
+        .timeline-content:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.02);
+            border-color: var(--spice-red);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--spice-red);
+            border-radius: 50%;
+            top: 35px;
+            right: -12px;
+            border: 4px solid var(--charcoal);
+            box-shadow: 0 0 0 4px var(--spice-red);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            right: auto;
+            left: -12px;
+        }
+
+        .timeline-year {
+            color: var(--warm-gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 2px;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .timeline-content p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        .contact-info > p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--spice-red);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item div h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        .contact-item div p {
+            font-size: 0.9rem;
+            color: #777;
+            margin: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links .fb { background: #1877F2; }
+        .social-links .ig { background: #E4405F; }
+        .social-links .tt { background: #000000; }
+        .social-links .wa { background: #25D366; }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .contact-form-wrapper {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--charcoal);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--cream);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--spice-red);
+            box-shadow: 0 0 0 4px rgba(200, 75, 49, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--spice-red);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: var(--deep-red);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(200, 75, 49, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--spice-red);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: var(--warm-gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--warm-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE - REPAIRED MOBILE MENU ===== */
+        @media (max-width: 1024px) {
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .about-images {
+                order: -1;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .experience-float {
+                right: 0;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                width: 100%;
+                margin-left: 0;
+                padding-left: 80px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-item:nth-child(even) .timeline-dot,
+            .timeline-dot {
+                left: 20px;
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--charcoal);
+                flex-direction: column;
+                padding: 30px;
+                gap: 0;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px 0;
+                font-size: 1.1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrapper {
+                padding: 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+   <!-- ===== NAVIGATION - REPAIRED ===== -->
+    <nav id="navbar">
+        <a href="#home" class="logo" aria-label="HaliaBara Catering Home">
+            <span class="logo-icon">
+                <img src="logokj.png" width="45" height="45" alt="HaliaBara Logo" loading="eager">
+            </span>
+            <div class="logo-text">
+                <span class="logo-main">HaliaBara</span>
+                <span class="logo-sub">Catering</span>
+            </div>
+        </a>
+
+        <ul class="nav-links" id="navLinks" role="menubar">
+            <li role="none"><a href="#home" class="active" role="menuitem">Home</a></li>
+            <li role="none"><a href="#menu" role="menuitem">Menu</a></li>
+            <li role="none"><a href="#about" role="menuitem">About</a></li>
+            <li role="none"><a href="#history" role="menuitem">History</a></li>
+            <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+        </ul>
+
+        <a href="https://wa.me/601162356573" class="nav-cta" target="_blank" rel="noopener noreferrer" aria-label="Book now via WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Now
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                Malaysia's Favorite Kambing Golek
+            </div>
+            <h1>Authentic <span>Kambing Golek</span></h1>
+            <p>Slow-roasted to perfection over charcoal fire, marinated with 12 secret spices. The centerpiece of every memorable celebration — from weddings to corporate feasts.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">
+                    <i class="fas fa-utensils"></i>
+                    View Menu
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Catering
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <h3>10+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>2500+</h3>
+                    <p>Events Catered</p>
+                </div>
+                <div class="hero-stat">
+                    <h3>50k+</h3>
+                    <p>Happy Guests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-header reveal">
+            <h2>Our <span>Menu</span></h2>
+            <div class="divider"></div>
+            <p>From intimate gatherings to grand celebrations, we have the perfect spread for your event.</p>
+        </div>
+
+        <div class="menu-tabs reveal">
+            <button class="menu-tab active">Packages</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card reveal">
+                <div class="menu-card-image" style="background-image: url('kjh.jpeg');">
+                    <span class="menu-card-badge">Bestseller</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <div>
+                            <h3>Normal package</h3>
+                        </div>
+                        <div class="price">RM 1,550 <span>/ whole</span></div>
+                    </div>
+                    <p>Whole lamb slow-roasted over charcoal for 6 hours. garlic bread, blackpepper sauce and coleslaw</p>
+                    <div class="menu-features">
+                        <span class="menu-feature"><i class="fas fa-users"></i> 100 pax</span>
+                        <span class="menu-feature"><i class="fas fa-clock"></i> 6 hrs roast</span>
+                        <span class="menu-feature"><i class="fas fa-fire"></i> Charcoal</span>
+                    </div>
+                    <button class="order-btn" onclick="window.open('https://wa.me/601162356573?text=Hi%20HaliaBara!%20I%20want%20to%20book%20Kambing%20Golek%20Classic', '_blank')">
+                        <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card reveal">
+                <div class="menu-card-image" style="background-image: url('kkj.jpg');">
+                    <span class="menu-card-badge">New</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <div>
+                            <h3>Premium package</h3>
+                        </div>
+                        <div class="price">RM 1,700 <span>/ set</span></div>
+                    </div>
+                    <p>Whole lamb slow-roasted over charcoal for 6 hours. garlic bread, blackpepper sauce, coleslaw, mint sauce, mushroom soup and mashed potato</p>
+                    <div class="menu-features">
+                        <span class="menu-feature"><i class="fas fa-users"></i> 100 pax</span>
+                        <span class="menu-feature"><i class="fas fa-home"></i> House party</span>
+                        <span class="menu-feature"><i class="fas fa-truck"></i> Delivery</span>
+                    </div>
+                    <button class="order-btn" onclick="window.open('https://wa.me/601162356573?text=Hi%20HaliaBara!%20I%20want%20to%20book%20Mini%20Kambing%20Set', '_blank')">
+                        <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-content reveal">
+                <h3>Passion in Every <span>Roast</span></h3>
+                <p>HaliaBara Catering started with a simple mission: to bring the authentic taste of traditional Malay kambing golek to every Malaysian table. What began as a weekend hobby for our founder, Chef Khairul Nisham, has grown into one of Klang Valley's most sought-after catering services.</p>
+                <p>We believe that great food brings people together. Every lamb is hand-selected, every spice is freshly ground, and every fire is tended with care. Our secret 12-spice marinade has been perfected over 15 years and passed down through generations.</p>
+                <p>Whether it's a intimate family gathering or a corporate gala for 500 guests, we bring the same dedication, hygiene standards, and mouth-watering flavors to every event.</p>
+
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div>
+                            <h4>Halal Certified</h4>
+                            <p>100% halal ingredients & preparation</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div>
+                            <h4>Full Setup</h4>
+                            <p>We bring everything to your venue</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div>
+                            <h4>Premium Quality</h4>
+                            <p>Only the finest imported lamb</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <h4>24/7 Support</h4>
+                            <p>Always here for your event needs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-images reveal">
+                <div class="about-img">
+                    <img src="kg.jpeg" alt="Chef preparing food">
+                </div>
+                <div class="about-img">
+                    <img src="kj.jpg" alt="Food presentation">
+                </div>
+                <div class="about-img">
+                    <img src="kjj.jpg" alt="Spices">
+                </div>
+                <div class="experience-float">
+                    <span class="years">15+</span>
+                    <span class="text">Years of<br>Excellence</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history">
+        <div class="section-header reveal">
+            <h2>Our <span>Journey</span></h2>
+            <div class="divider"></div>
+            <p>From a backyard grill to Malaysia's premier kambing golek caterer — our story is one of passion and persistence.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-year">2009</span>
+                    <h3>The Beginning</h3>
+                    <p>Chef Khairul Nisham fires up his first charcoal pit in his backyard in Shah Alam. Friends and family are blown away by the tender, flavorful lamb. Word spreads quickly through the neighborhood.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-year">2012</span>
+                    <h3>First Commercial Order</h3>
+                    <p>A local company orders kambing golek for their annual dinner — 80 pax. Halim invests in his first industrial rotisserie. HaliaBara Catering is officially registered.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-year">2015</span>
+                    <h3>The Secret Recipe</h3>
+                    <p>After years of testing, the famous 12-spice marinade is perfected. The blend of local and Middle Eastern spices becomes HaliaBara's signature taste that customers rave about.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-year">2018</span>
+                    <h3>Expanding the Team</h3>
+                    <p>From a one-man show to a team of 15. HaliaBara moves into a commercial kitchen in Kajang and acquires multiple rotisserie units to handle up to 5 events per day.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-year">2022</span>
+                    <h3>Halal Certification</h3>
+                    <p>Achieves JAKIM Halal certification. Partners with premium Australian lamb suppliers. Introduces live carving stations and premium package options for high-end events.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-year">2026</span>
+                    <h3>Nationwide Recognition</h3>
+                    <p>Voted "Best Kambing Golek in Klang Valley" by a major food magazine. Expanded fleet of mobile kitchen trucks. Now serving over 300 events annually across Malaysia.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <h2>Book Your <span>Event</span></h2>
+            <div class="divider"></div>
+            <p>Ready to make your celebration unforgettable? Reach out and let's plan your perfect feast.</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h3>Let's Talk</h3>
+                <p>Whether you're planning a wedding, corporate event, or family gathering — we're here to make it delicious. Our team typically responds within 2 hours during business hours.</p>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4>WhatsApp / Phone</h4>
+                            <p>+60 11-6235 6573  Daily: 9AM - 10PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Kitchen & Office</h4>
+                            <p>No 217, Blok 4 Tingkat 1<br>Jalan Kancil 20/17 Seksyen 20, 40300 Shah Alam, Selangor</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>asyahmi587@gmail.com<br></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Mon - Sun: 9:00 AM - 10:00 PM<br>Events: 24/7 with advance booking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://forms.gle/H1JrsfGNg8Go7VSVA" class="qr" title="Qr Payment"><i class="fab fa-qrcode"></i></a>
+                    <a href="https://www.instagram.com/halibaracatering._?igsh=MmpjNHVuYzludmI5" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@halia.bara.catering?_r=1&_t=ZS-95gsSJtVWxpe" class="tt" title="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.link/ykhi3g" class="wa" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper reveal">
+                <h3>Quick Enquiry</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone / WhatsApp</label>
+                        <input type="tel" id="phone" placeholder="+60 12-345 6789" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event">Event Type</label>
+                        <select id="event" required>
+                            <option value="">Select event type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="family">Family Gathering</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <select id="guests" required>
+                            <option value="">Select range</option>
+                            <option value="20-50">20 - 50 pax</option>
+                            <option value="50-100">50 - 100 pax</option>
+                            <option value="100-200">100 - 200 pax</option>
+                            <option value="200+">200+ pax</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Event Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Additional Details</label>
+                        <textarea id="message" placeholder="Tell us about your event, dietary requirements, or special requests..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Enquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">HaliaBara</span>
+                        <span class="logo-sub">Catering</span>
+                    </div>
+                </a>
+                <p>Authentic kambing golek and traditional Malay catering for weddings, corporate events, and private celebrations across Malaysia.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@halia.bara.catering?_r=1&_t=ZS-95gsSJtVWxp" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/60123456789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#menu">Normal package</a></li>
+                    <li><a href="#menu">Premium Package</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Wedding Catering</a></li>
+                    <li><a href="#">Corporate Events</a></li>
+                    <li><a href="#">Private Parties</a></li>
+                    <li><a href="#">Live Station</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#history">Our Story</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Halal Cert</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HaliaBara Catering (HBC). All rights reserved. | Made with <i class="fas fa-fire" style="color: var(--spice-red);"></i> in Malaysia</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== NAVBAR SCROLL EFFECT - REPAIRED =====
+        const navbar = document.getElementById('navbar');
+
+        function handleScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        // Initial check on page load
+        handleScroll();
+
+        // ===== MOBILE MENU TOGGLE - REPAIRED =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = navLinks.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+
+            if (isExpanded) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // ===== ACTIVE NAV LINK ON SCROLL - REPAIRED =====
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        function updateActiveNav() {
+            let current = '';
+            const scrollPos = window.scrollY + 200;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== SCROLL REVEAL ANIMATION =====
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 80) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // ===== MENU TABS =====
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // ===== FORM SUBMISSION =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Enquiry Sent!';
+            btn.style.background = '#28a745';
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>'''
